@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Resume Generator</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
+</head>
+<link rel="stylesheet" href="style.css">
+
+<body>
+    <div class="container" id="cv-form">
+        <h1 class="text-center my-2">Resume Generator</h1>
+        <p class="text-center">by-DevGigs</p>
+
+
+        <div class="row">
+
+            <div class="col-md-6 mt-3">
+
+
+                <h3>Personal Information</h3>
+
+                <div class="form-group my-2 ">
+                    <label for="nameField">Name</label>
+                    <input type="text" id="nameField" placeholder="Enter your name" class="form-control" />
+                </div>
+
+                <div class="form-group my-2">
+                    <label for="emailField">Email address</label>
+                    <input type="text" id="emailField" placeholder="Enter email" class="form-control" />
+                </div>
+
+                <div class="form-group my-2">
+                    <label for="contactField">Contact</label>
+                    <input type="text" id="contactField" placeholder="Enter your contact" class="form-control" />
+                </div>
+
+                <div class="form-group my-2">
+                    <label for="addressField">Address</label>
+                    <textarea id="addressField" placeholder="Enter your address" class="form-control"
+                        rows="5"></textarea>
+                </div>
+
+                <div class="dropdown d-flex mt-3">
+                    <label for="genderInput" class="form-group mt-1 ">
+                        Gender
+                    </label>
+                    <input type="text" class="form-control mx-2" id="genderInput" placeholder="select gender "
+                        readonly />
+                    <button class="btn btn-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown"
+                        aria-expanded="false">
+                    </button>
+                    <ul class="dropdown-menu ">
+                        <li><a class="dropdown-item" href="#" onclick="selectGender('Male')">Male</a></li>
+                        <li><a class="dropdown-item" href="#" onclick="selectGender('Female')">Female</a>
+                        </li>
+                        <li><a class="dropdown-item" href="#" onclick="selectGender('other')">Other</a></li>
+                    </ul>
+                </div>
+
+                <!--photo-->
+                <div class="form-group my-3">
+                    <label for="photoField">Select Photo</label>
+                    <input id="photoField" type="file" class="form-control">
+                </div>
+
+
+                <p class="text-secondary my-3">Important Links</p>
+                <div class="form-group my-2">
+                    <label for="gitField">Github ID</label>
+                    <textarea id="gitField" placeholder="Enter Github ID" class="form-control" rows="5"></textarea>
+                </div>
+
+                <div class="form-group my-2">
+                    <label for="LinkedInField">LinkedIn ID</label>
+                    <textarea id="LinkedInField" placeholder="Enter LinkedIn ID" class="form-control"
+                        rows="5"></textarea>
+                </div>
+
+
+
+
+
+            </div>
+
+            <div class="col-md-6 mt-3">
+                <h3>Professional Details</h3>
+                <div class="form-group mt-2">
+                    <label for="">Objective</label>
+                    <textarea placeholder="Enter here" class="form-control " id="objectiveField" rows="2"></textarea>
+                </div>
+
+                <div class="form-group mt-2" id="we">
+                    <label for="">Work Experience</label>
+                    <textarea placeholder="Enter here" class="form-control WeField" rows="3"></textarea>
+
+                    <div class="container text-center mt-3" id="weaddBtn">
+                        <button onclick="AddWEfield()" class="btn btn-primary btn-sm">Add</button>
+                    </div>
+                </div>
+
+                <div class="form-group mt-2" id="aq">
+                    <label for="">Academic Qualification</label>
+                    <textarea placeholder="Enter here" class="form-control aqField" rows="2"></textarea>
+
+                    <div class="container text-center mt-3" id="aqButton">
+                        <button onclick="AddaqField()" class="btn btn-primary btn-sm">Add</button>
+                    </div>
+                </div>
+
+                <div class="mt-2">
+                    <label class="form-label" for="ProjectLink">Project Link</label>
+                    <input type="url" id="ProjectLink" class="form-control" placeholder="https://yourproject.com" />
+
+                    <div class="form-group mt-3" id="des">
+                        <label for="">Project Description</label>
+                        <textarea placeholder="Also mention skills used" class="form-control descriptionField "
+                            rows="2"></textarea>
+
+                        <div class="container text-center mt-3" id="desButton">
+                            <button onclick="AdddesField()" class="btn btn-primary btn-sm">Add more</button>
+                        </div>
+                    </div>
+
+
+                </div>
+            </div>
+
+
+            <div class="container text-center py-3">
+                <button onclick="generateCV()" class="btn btn-primary btn-lg">Generate CV</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- cv template -->
+
+    <div class="container " id="cv-template">
+        <div class="row">
+            <div class="col-md-4 text-center py-2 background">
+                <!--first col-->
+                <img src="https://denovosoftware.com/wp-content/uploads/face-placeholder.png" alt="image"
+                    class="img-fluid myimg" id="imgTemplate" />
+
+                <div class="container">
+                    <p id="nameT1">Muskan Bhushan Roy</p>
+                    <p id="emailT">Muskan </p>
+                    <p id="contactT">Muskan Bhushan Roy</p>
+                    <p id="addressT">Muskan Bhushan Roy</p>
+
+                    <p id="genderT">Male</p>
+
+                    <hr />
+
+                    <a id="gitT" href="#">https://www.github.com/muskan6wq</a>
+                    <a id="linkT" href="#">https://www.github.com/muskan6wq</a>
+
+
+                </div>
+            </div>
+
+            <div class="col-md-8">
+                <!--second col-->
+                <h1 class="text-center" id="nameT2" style="font-weight:980">Muskan Bhushan</h1>
+                <div class="card mt-4">
+                    <div class="card-header background">
+                        <h3>Objective</h3>
+                    </div>
+                    <div class="card-body">
+                        <p id="objT">Lorem ipsum dolor, sit amet consectetur adipisicing elit. Hic placeat saepe iure,
+                            facilis
+                            itaque esse similique odio voluptate natus, fugiat pariatur! Libero, eveniet? Aspernatur
+                            mollitia, quae nulla odio dicta fugiat?
+
+                        </p>
+                    </div>
+                </div>
+
+                <!--work experience-->
+                <div class="card mt-4">
+                    <div class="card-header background">
+                        <h3>Work Experience</h3>
+                    </div>
+                    <div class="card-body">
+                        <ul id="weT">
+                            <li>Lorem ipsum dolor sit amet consectetur adipisicing elit. Ad, nulla.</li>
+                            <li>Lorem ipsum dolor sit amet consectetur adipisicing elit. Veniam, quod.</li>
+                            <li>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Earum, esse!</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!--Academic qualifctn-->
+                <div class="card mt-4">
+                    <div class="card-header background">
+                        <h3>Academic Qualification</h3>
+                    </div>
+                    <div class="card-body">
+                        <ul id="aqT">
+                            <li>Lorem ipsum dolor sit amet consectetur adipisicing elit. Ad, nulla.</li>
+                            <li>Lorem ipsum dolor sit amet consectetur adipisicing elit. Veniam, quod.</li>
+                            <li>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Earum, esse!</li>
+                        </ul>
+                    </div>
+                </div>
+
+
+                <!--Project Link-->
+                <div class="card my-4">
+                    <div class="card-header background">
+                        <h3>Project Link</h3>
+                    </div>
+                    <div class="card-body">
+                        <p id="projectT"> project link</p>
+                    </div>
+                </div>
+
+                <!--project description-->
+                <div class="card my-4">
+                    <div class="card-header background">
+                        <h3>Project Description</h3>
+                    </div>
+                    <div class="card-body">
+                        <ul id="descriptionT">
+                            <li>Lorem ipsum dolor sit amet consectetur adipisicing elit. Ad, nulla.</li>
+                            <li>Lorem ipsum dolor sit amet consectetur adipisicing elit. Veniam, quod.</li>
+                            <li>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Earum, esse!</li>
+                        </ul>
+                    </div>
+                </div>
+                <!--print cv-->
+                <div class="container text-center my-4">
+                    <button onclick="printcv()" class=" btn background ">Print CV </button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-ndDqU0Gzau9qJ1lfW4pNLlhNTkCfHzAVBReH9diLvGRem5+R9g2FzA8ZGN954O5Q"
+        crossorigin="anonymous"></script>
+    <script src="script.js"></script>
+</body>
+
+</html
